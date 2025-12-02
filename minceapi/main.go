@@ -13,9 +13,15 @@ func main() {
 	router := gin.Default()
 	router.SetTrustedProxies(nil)
 
-	router.Use(cors.Default())
+	router.Use(cors.New(cors.Config{
+		AllowOrigins: []string{"*"},
+		AllowMethods: []string{"GET", "POST", "OPTIONS"},
+		AllowHeaders: []string{"Origin", "Content-Type"},
+	}))
 
 	router.GET("/mince-pie-db", getMincePies)
+	router.POST("/mince-pie-db", postMincePies)
+
 	router.Run("localhost:8080")
 }
 
