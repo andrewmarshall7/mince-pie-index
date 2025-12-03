@@ -27,20 +27,27 @@ export default function MincePieList() {
       .catch((error) => console.error("API error:", error));
   }, []);
 
-  if (loading) return <p>Loading mince pies…</p>;
-  return (<>
-    {pies.map((pie, i) => (
-        <tr key={i}>
-        <td>{i}</td>
-        <td>{pie.manufacturer}</td>
-        <td>{pie.modelName}</td>
-        <td>{pie.upVotes}</td>
-        <td>{pie.downVotes}</td>
-        <td>{pie.upVotes - pie.downVotes}</td>
-        <td>{pie.upVotes + pie.downVotes}</td>
-        <td><VoteButton variant="up" index={i}/></td>
-        <td><VoteButton variant="down" index={i}/></td>
+return (
+    <tbody>
+      {loading ? (
+        <tr>
+          <td colSpan={9}>Loading mince pies…</td>
         </tr>
-    ))}
-  </>)
+      ) : (
+        pies.map((pie, i) => (
+          <tr key={i}>
+            <td>{i}</td>
+            <td>{pie.manufacturer}</td>
+            <td>{pie.modelName}</td>
+            <td>{pie.upVotes}</td>
+            <td>{pie.downVotes}</td>
+            <td>{pie.upVotes - pie.downVotes}</td>
+            <td>{pie.upVotes + pie.downVotes}</td>
+            <td><VoteButton variant="up" pie={pie} /></td>
+            <td><VoteButton variant="down" pie={pie} /></td>
+          </tr>
+        ))
+      )}
+    </tbody>
+  );
 }

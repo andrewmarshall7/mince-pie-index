@@ -4,3 +4,9 @@ export interface MincePieEntry {
   upVotes: number;
   downVotes: number;
 }
+
+export interface VoteRequest {
+  manufacturer: string;
+  modelName: string;
+  positive: boolean;
+}

@@ -21,6 +21,7 @@ func main() {
 
 	router.GET("/mince-pie-db", getMincePies)
 	router.POST("/mince-pie-db", postMincePies)
+	router.POST("/mince-pie-db/vote", voteMincePies)
 
 	router.Run("localhost:8080")
 }
@@ -30,6 +31,12 @@ type MincePieEntry struct {
 	ModelName    string `json:"modelName"`
 	UpVotes      int    `json:"upVotes"`
 	DownVotes    int    `json:"downVotes"`
+}
+
+type VoteRequest struct {
+	Manufacturer string `json:"manufacturer"`
+	ModelName    string `json:"modelName"`
+	Positive     bool   `json:"positive"`
 }
 
 var MincePieDB = []MincePieEntry{
@@ -54,6 +61,17 @@ func containsModel(s []MincePieEntry, str string) bool {
 	}
 	return false
 }
+func addToVote(s []MincePieEntry, model string, manufacturer string, p bool) {
+	for i := range s {
+		if s[i].ModelName == model && s[i].Manufacturer == manufacturer {
+			if p {
+				s[i].UpVotes++
+			} else if !p {
+				s[i].DownVotes++
+			}
+		}
+	}
+}
 
 func getMincePies(c *gin.Context) {
 	c.IndentedJSON(http.StatusOK, MincePieDB)
@@ -70,4 +88,20 @@ func postMincePies(c *gin.Context) {
 
 	MincePieDB = append(MincePieDB, newMincePie)
 	c.IndentedJSON(http.StatusCreated, newMincePie)
+}
+
+func voteMincePies(c *gin.Context) {
+	var req VoteRequest
+
+	if err := c.BindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid json"})
+		return
+	}
+
+	if !containsManufacturer(MincePieDB, req.Manufacturer) || !(containsModel(MincePieDB, req.ModelName)) {
+		c.JSON(http.StatusNotFound, gin.H{"error": "mince pie not found"})
+		return
+	}
+	addToVote(MincePieDB, req.ModelName, req.Manufacturer, req.Positive)
+	c.JSON(http.StatusOK, gin.H{"message": "vote recorded"})
 }
