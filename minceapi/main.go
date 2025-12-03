@@ -38,7 +38,23 @@ var MincePieDB = []MincePieEntry{
 	{Manufacturer: "asda", ModelName: "smart price mince pies", UpVotes: 100, DownVotes: 1},
 }
 
-// getAlbums responds with the list of all albums as JSON.
+func containsManufacturer(s []MincePieEntry, str string) bool {
+	for _, v := range s {
+		if v.Manufacturer == str {
+			return true
+		}
+	}
+	return false
+}
+func containsModel(s []MincePieEntry, str string) bool {
+	for _, v := range s {
+		if v.ModelName == str {
+			return true
+		}
+	}
+	return false
+}
+
 func getMincePies(c *gin.Context) {
 	c.IndentedJSON(http.StatusOK, MincePieDB)
 }
@@ -47,6 +63,8 @@ func postMincePies(c *gin.Context) {
 	var newMincePie MincePieEntry
 
 	if err := c.BindJSON(&newMincePie); err != nil {
+		return
+	} else if containsManufacturer(MincePieDB, newMincePie.Manufacturer) && (containsModel(MincePieDB, newMincePie.ModelName)) {
 		return
 	}
 
