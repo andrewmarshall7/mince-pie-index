@@ -1,6 +1,11 @@
+import { MincePieEntry } from "../../Types/mincePieEntryType"
 import Entry from "../Entry/Entry"
 
-const Table = () => {
+interface TableProps {
+    tempPies: MincePieEntry[]
+}
+
+const Table = ({ tempPies }: TableProps) => {
     return(
     <table>
         <tr>
@@ -15,7 +20,8 @@ const Table = () => {
             <th>Vote Down</th>
 
         </tr>
-        <Entry/>
+        <Entry tempPies={tempPies}/>
+        
     </table>)
 }
 
