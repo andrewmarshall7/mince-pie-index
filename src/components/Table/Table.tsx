@@ -21,7 +21,6 @@ const Table = ({ tempPies }: TableProps) => {
 
         </tr>
         <Entry tempPies={tempPies}/>
-        
     </table>)
 }
 
